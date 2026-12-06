@@ -1,4 +1,3 @@
-import base64
 import html
 from pathlib import Path
 import altair as alt
@@ -63,7 +62,7 @@ st.markdown(
             margin-bottom: 0.85rem;
         }
 
-        /* Shift the top-right image column up slightly to align with header top */
+        /* Shift the top-right image column up to align with header top */
         div[data-testid="column"]:nth-of-type(2) {
             margin-top: -6px;
         }
@@ -111,20 +110,6 @@ st.markdown(
             margin-bottom: 0.5rem;
             color: #000000;
             letter-spacing: 0.3px;
-        }
-
-        /* Taller right-column Figure Illustration matching the 400px chart baseline */
-        .hero-figure-wrap {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            height: 100%;
-        }
-        .hero-figure-wrap img {
-            height: 605px;
-            width: 100%;
-            object-fit: fill;
-            display: block;
         }
 
         /* Full-width Horizontal Then vs. Now Strip under both Graph and Drawing */
@@ -404,7 +389,7 @@ male_nudes = int(nudes_all["Is_Male_Nude"].sum())
 pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
 # ==========================================
-# TOP TIER: TITLE + KPIs + TALL DEPT CHART | TALL DRAWING
+# TOP TIER: TITLE + KPIs + DEPT CHART | ORIGINAL DRAWING
 # ==========================================
 col_header_left, col_header_right = st.columns([2.3, 1.2])
 
@@ -553,7 +538,7 @@ with col_header_left:
             ),
             tooltip=[alt.Tooltip("Summary:N", title="Department Finding")],
         )
-        .properties(height=400, background="#FFE800")
+        .properties(height=385, background="#FFE800")
         .configure_view(strokeOpacity=0)
     )
     st.altair_chart(dept_chart, use_container_width=True)
@@ -568,18 +553,14 @@ with col_header_right:
     found_img = next((p for p in local_img_candidates if p.exists()), None)
 
     if found_img:
-        img_b64 = base64.b64encode(found_img.read_bytes()).decode("utf-8")
-        st.markdown(
-            f'<div class="hero-figure-wrap"><img src="data:image/png;base64,{img_b64}" alt="Figure Study" /></div>',
-            unsafe_allow_html=True,
-        )
+        st.image(str(found_img), use_container_width=True)
     else:
         st.markdown(
             """
             <div style="border: 4px solid #000; padding: 30px; background: #000; color: #FFE800; text-align: center; box-shadow: 6px 6px 0px #000;">
                 <h1 style="font-size: 3.5rem; margin: 0;">🦍</h1>
                 <p style="font-weight: 900; margin: 5px 0 0 0; text-transform: uppercase;">
-                    Place figure_sketch2.PNG in your root project folder to render here
+                    Place figure_sketch.PNG in your root project folder to render here
                 </p>
             </div>
             """,
