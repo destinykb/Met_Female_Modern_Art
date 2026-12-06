@@ -67,6 +67,14 @@ st.markdown(
             margin-top: -6px;
         }
 
+        /* Remove extra bottom spacing inside Altair & top column wrappers */
+        div[data-testid="stArrowVegaLiteChart"],
+        div[data-testid="stVegaLiteChart"],
+        div[data-testid="stImage"] {
+            margin-bottom: 0px !important;
+            padding-bottom: 0px !important;
+        }
+
         /* Red Callout Metrics matching original poster colorway */
         .stat-card {
             background-color: #FFE800;
@@ -107,18 +115,20 @@ st.markdown(
             border-bottom: 4px solid #000000;
             padding-bottom: 3px;
             margin-top: 0.95rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
             color: #000000;
             letter-spacing: 0.3px;
         }
 
-        /* Full-width Horizontal Then vs. Now Strip under both Graph and Drawing */
+        /* Full-width Horizontal Then vs. Now Strip pulled tight under Graph & Drawing */
         .then-now-strip {
             background-color: #000000;
             color: #FFE800;
             border: 2.5px solid #000000;
             padding: 10px 16px;
-            margin-top: 0.55rem;
+            margin-top: -1.15rem;
+            position: relative;
+            z-index: 10;
             box-shadow: 3.5px 3.5px 0px #000000;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -499,8 +509,7 @@ with col_header_left:
                     titleFontSize=12,
                     titleFontWeight="bold",
                     labelFontSize=11,
-                    grid=True,
-                    gridColor="#d4c000",
+                    grid=False,
                 ),
             ),
             y=alt.Y(
@@ -513,6 +522,7 @@ with col_header_left:
                     labelFontWeight="bold",
                     labelLimit=320,
                     tickColor="#000",
+                    grid=False,
                 ),
             ),
             yOffset="Metric:N",
