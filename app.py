@@ -17,7 +17,7 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        /* Compact Streamlit viewport padding so hero + Then/Now fit above the fold */
+        /* Compact Streamlit viewport padding so hero + Then/Now fit cleanly */
         .block-container {
             padding-top: 1.25rem !important;
             padding-bottom: 1.5rem !important;
@@ -39,7 +39,7 @@ st.markdown(
 
         /* Poster Header typography */
         .poster-title {
-            font-size: 2.9rem !important;
+            font-size: 2.95rem !important;
             font-weight: 900 !important;
             line-height: 0.98 !important;
             letter-spacing: -1.4px;
@@ -53,26 +53,31 @@ st.markdown(
             text-underline-offset: 5px;
         }
         .poster-subtitle {
-            font-size: 1.08rem !important;
+            font-size: 1.1rem !important;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.9px;
             color: #000000;
             border-bottom: 4px solid #000000;
             padding-bottom: 5px;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.85rem;
+        }
+
+        /* Shift the top-right image column up slightly to align with header top */
+        div[data-testid="column"]:nth-of-type(2) {
+            margin-top: -6px;
         }
 
         /* Red Callout Metrics matching original poster colorway */
         .stat-card {
             background-color: #FFE800;
             border: 2.5px solid #000000;
-            padding: 9px 11px;
+            padding: 10px 12px;
             box-shadow: 3px 3px 0px #000000;
             height: 100%;
         }
         .stat-number-red {
-            font-size: 2.75rem;
+            font-size: 2.85rem;
             font-weight: 900;
             line-height: 0.95;
             color: #E00000 !important;
@@ -80,47 +85,45 @@ st.markdown(
             text-align: center;
         }
         .stat-label {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-weight: 900;
             line-height: 1.16;
-            margin-top: 6px;
+            margin-top: 7px;
             color: #000000;
             text-transform: uppercase;
         }
         .stat-subtext {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            margin-top: 4px;
+            margin-top: 5px;
             color: #111111;
             line-height: 1.2;
         }
 
         /* Sub-header inside Hero */
         .mini-chart-header {
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             font-weight: 900;
             text-transform: uppercase;
-            border-bottom: 3.5px solid #000000;
+            border-bottom: 4px solid #000000;
             padding-bottom: 3px;
-            margin-top: 0.8rem;
-            margin-bottom: 0.45rem;
+            margin-top: 0.95rem;
+            margin-bottom: 0.5rem;
             color: #000000;
             letter-spacing: 0.3px;
         }
 
-        /* Right-column Figure Illustration with wider space & natural proportions */
+        /* Taller right-column Figure Illustration matching the 400px chart baseline */
         .hero-figure-wrap {
             display: flex;
             justify-content: center;
             align-items: flex-end;
             height: 100%;
-            padding-top: 2px;
         }
         .hero-figure-wrap img {
-            max-height: 550px;
+            height: 605px;
             width: 100%;
-            object-fit: contain;
-            object-position: bottom center;
+            object-fit: fill;
             display: block;
         }
 
@@ -401,9 +404,9 @@ male_nudes = int(nudes_all["Is_Male_Nude"].sum())
 pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
 # ==========================================
-# TOP TIER: TITLE + KPIs + DEPT CHART | LARGE DRAWING
+# TOP TIER: TITLE + KPIs + TALL DEPT CHART | TALL DRAWING
 # ==========================================
-col_header_left, col_header_right = st.columns([2.2, 1.25])
+col_header_left, col_header_right = st.columns([2.3, 1.2])
 
 with col_header_left:
     st.markdown(
@@ -475,7 +478,7 @@ with col_header_left:
 
         dept_rows.append({
             "Department": dept,
-            "Metric": "% of Attributed Works by Women",
+            "Metric": "% Works by Women",
             "Percentage": round(pct_f_artists, 1),
             "Summary": (
                 f"In {dept}, {bold_pct(pct_f_artists)} of attributed works on view "
@@ -484,7 +487,7 @@ with col_header_left:
         })
         dept_rows.append({
             "Department": dept,
-            "Metric": "% of Nude Works Depicting Women",
+            "Metric": "% Female Nudes",
             "Percentage": round(pct_f_nudes, 1),
             "Summary": (
                 f"In {dept}, {bold_pct(pct_f_nudes)} of on-view nude artworks "
@@ -498,7 +501,7 @@ with col_header_left:
 
     dept_chart = (
         alt.Chart(chart_df)
-        .mark_bar(stroke="#000000", strokeWidth=1.4)
+        .mark_bar(stroke="#000000", strokeWidth=1.5)
         .encode(
             x=alt.X(
                 "Percentage:Q",
@@ -521,7 +524,7 @@ with col_header_left:
                 sort="-x",
                 axis=alt.Axis(
                     labelColor="#000",
-                    labelFontSize=11.5,
+                    labelFontSize=12,
                     labelFontWeight="bold",
                     labelLimit=320,
                     tickColor="#000",
@@ -532,8 +535,8 @@ with col_header_left:
                 "Metric:N",
                 scale=alt.Scale(
                     domain=[
-                        "% of Attributed Works by Women",
-                        "% of Nude Works Depicting Women",
+                        "% Works by Women",
+                        "% Female Nudes",
                     ],
                     range=["#000000", "#E00000"],
                 ),
@@ -542,14 +545,15 @@ with col_header_left:
                     orient="bottom",
                     direction="horizontal",
                     labelColor="#000000",
-                    labelFontSize=11.5,
+                    labelFontSize=12,
                     labelFontWeight="bold",
-                    offset=2,
+                    labelLimit=300,
+                    offset=-4,
                 ),
             ),
             tooltip=[alt.Tooltip("Summary:N", title="Department Finding")],
         )
-        .properties(height=275, background="#FFE800")
+        .properties(height=400, background="#FFE800")
         .configure_view(strokeOpacity=0)
     )
     st.altair_chart(dept_chart, use_container_width=True)
@@ -572,10 +576,10 @@ with col_header_right:
     else:
         st.markdown(
             """
-            <div style="border: 4px solid #000; padding: 30px; background: #000; color: #FFE800; text-align: center; margin-top: 10px;">
-                <h1 style="font-size: 3rem; margin: 0;">🦍</h1>
-                <p style="font-weight: 900; margin: 5px 0 0 0; font-size: 0.8rem; text-transform: uppercase;">
-                    Place figure_sketch2.PNG in root folder
+            <div style="border: 4px solid #000; padding: 30px; background: #000; color: #FFE800; text-align: center; box-shadow: 6px 6px 0px #000;">
+                <h1 style="font-size: 3.5rem; margin: 0;">🦍</h1>
+                <p style="font-weight: 900; margin: 5px 0 0 0; text-transform: uppercase;">
+                    Place figure_sketch2.PNG in your root project folder to render here
                 </p>
             </div>
             """,
