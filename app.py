@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-# style
+# Page config
 st.set_page_config(
     page_title="Do Women Still Have To Be Naked?",
     page_icon="🦍",
@@ -30,7 +30,7 @@ st.markdown(
             line-height: 1.0 !important;
             letter-spacing: -1.5px;
             color: #000000;
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.25rem;
             text-transform: lowercase;
         }
         .poster-title span.italic-sub {
@@ -39,14 +39,31 @@ st.markdown(
             text-underline-offset: 5px;
         }
         .poster-subtitle {
-            font-size: 1.25rem !important;
+            font-size: 1.15rem !important;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #000000;
             border-bottom: 4px solid #000000;
             padding-bottom: 6px;
-            margin-bottom: 1.2rem;
+            margin-bottom: 0.9rem;
+        }
+
+        /* Project context banner for cold viewers */
+        .context-banner {
+            background-color: #000000;
+            color: #FFE800;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            border: 2px solid #000000;
+        }
+        .context-banner strong {
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         /* Shift the top-right image column up to align with header top */
@@ -58,19 +75,19 @@ st.markdown(
         .stat-card {
             background-color: #FFE800;
             border: 2px solid #000000;
-            padding: 10px;
-            box-shadow: 2px 2px 0px #000000;
+            padding: 10px 12px;
+            box-shadow: 3px 3px 0px #000000;
             height: 100%;
         }
         .stat-number-red {
-            font-size: 3.2rem;
+            font-size: 3.0rem;
             font-weight: 900;
             line-height: 0.95;
             color: #E00000 !important;
             letter-spacing: -1px;
         }
         .stat-label {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 900;
             line-height: 1.2;
             margin-top: 8px;
@@ -78,22 +95,45 @@ st.markdown(
             text-transform: uppercase;
         }
         .stat-subtext {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             margin-top: 6px;
             color: #111111;
+            line-height: 1.25;
         }
 
         /* Section Dividers */
         .section-header {
-            font-size: 1.7rem;
+            font-size: 1.55rem;
             font-weight: 900;
             text-transform: uppercase;
             border-bottom: 4px solid #000000;
             padding-bottom: 4px;
-            margin-top: 1.5rem;
-            margin-bottom: 1rem;
+            margin-top: 1.4rem;
+            margin-bottom: 0.9rem;
             color: #000000;
+        }
+
+        /* Style Streamlit Selectbox & Expander to match poster theme */
+        div[data-baseweb="select"] > div {
+            background-color: #FFE800 !important;
+            border: 2px solid #000000 !important;
+            border-radius: 0px !important;
+            color: #000000 !important;
+            font-weight: 800 !important;
+            box-shadow: 2px 2px 0px #000000;
+        }
+        details {
+            background-color: #FFE800 !important;
+            border: 2.5px solid #000000 !important;
+            border-radius: 0px !important;
+            box-shadow: 3px 3px 0px #000000;
+            margin-top: 1.5rem;
+        }
+        details summary {
+            font-weight: 900 !important;
+            text-transform: uppercase;
+            color: #000000 !important;
         }
 
         /* Gallery Grid & Hover Tooltip Styling */
@@ -162,37 +202,26 @@ st.markdown(
             text-transform: uppercase;
         }
 
-        /* CSS Tooltip on Hover */
+        /* Edge-safe CSS Tooltip on Hover */
         .artwork-tooltip {
             visibility: hidden;
             opacity: 0;
             position: absolute;
-            bottom: 105%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 250px;
+            bottom: 103%;
+            left: 0;
+            right: 0;
             background-color: #000000;
             color: #FFE800;
             border: 2px solid #FFE800;
             padding: 10px;
             border-radius: 2px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            line-height: 1.3;
+            line-height: 1.35;
             z-index: 1000;
             box-shadow: 4px 4px 0px rgba(0,0,0,0.6);
             transition: opacity 0.2s, visibility 0.2s;
             pointer-events: none;
-        }
-        .artwork-tooltip::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -6px;
-            border-width: 6px;
-            border-style: solid;
-            border-color: #000000 transparent transparent transparent;
         }
         .artwork-container:hover .artwork-tooltip {
             visibility: visible;
@@ -206,8 +235,9 @@ st.markdown(
             color: #FF5555;
             font-weight: 900;
         }
+
         .poster-footer {
-            margin-top: 40px;
+            margin-top: 30px;
             margin-bottom: 25px;
             padding: 14px 18px;
             border-top: 3.5px solid #000000;
@@ -225,7 +255,6 @@ st.markdown(
             flex-wrap: wrap;
             gap: 12px;
         }
-
         .poster-footer a {
             color: #000000 !important;
             font-weight: 900;
@@ -233,11 +262,9 @@ st.markdown(
             text-underline-offset: 3px;
             transition: color 0.15s ease-in-out;
         }
-
         .poster-footer a:hover {
-            color: #E00000 !important; /* Highlights in red on hover */
+            color: #E00000 !important;
         }
-
         .poster-footer .footer-tagline {
             font-weight: 900;
             letter-spacing: 0.5px;
@@ -247,8 +274,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# load data
-
+# Load data
 BASE_DIR = Path(__file__).resolve().parent
 
 AUDIT_CSV = (
@@ -264,35 +290,54 @@ NUDES_CSV = (
 )
 
 
+def clean_pipe_text(val: str) -> str:
+    if pd.isna(val) or str(val).strip() == "":
+        return "Unknown"
+    parts = [p.strip() for p in str(val).split("|") if p.strip()]
+    # Deduplicate consecutive identical names (e.g., "Christian Louboutin|Christian Louboutin")
+    deduped = list(dict.fromkeys(parts))
+    return " / ".join(deduped) if deduped else "Unknown"
+
+
 @st.cache_data
 def load_data():
-  if not AUDIT_CSV.exists():
-    st.error(
-        f"Data file not found at: {AUDIT_CSV}. Ensure it is committed to GitHub."
-    )
-    st.stop()
+    if not AUDIT_CSV.exists():
+        st.error(
+            f"Data file not found at: {AUDIT_CSV}. Ensure it is committed to GitHub."
+        )
+        st.stop()
 
-  df_audit = pd.read_csv(AUDIT_CSV, low_memory=False)
-  for col in ["Is_Female_Nude", "Is_Male_Nude", "Is_Nude"]:
-    df_audit[col] = df_audit[col].fillna(False).astype(bool)
-
-  if NUDES_CSV.exists():
-    df_nudes = pd.read_csv(NUDES_CSV, low_memory=False)
+    df_audit = pd.read_csv(AUDIT_CSV, low_memory=False)
     for col in ["Is_Female_Nude", "Is_Male_Nude", "Is_Nude"]:
-      df_nudes[col] = df_nudes[col].fillna(False).astype(bool)
-    df_nudes["primaryImageSmall"] = (
-        df_nudes["primaryImageSmall"].fillna("").astype(str)
-    )
-  else:
-    df_nudes = df_audit[df_audit["Is_Nude"]].copy()
-    df_nudes["primaryImageSmall"] = ""
+        df_audit[col] = df_audit[col].fillna(False).astype(bool)
 
-  return df_audit, df_nudes
+    df_audit["Artist_Clean"] = df_audit["Artist Display Name"].apply(clean_pipe_text)
+    df_audit["Begin_Num"] = pd.to_numeric(df_audit["Object Begin Date"], errors="coerce")
+    df_audit["End_Num"] = pd.to_numeric(df_audit["Object End Date"], errors="coerce")
+    # Anchor modern works to primary creation decade
+    df_audit["Ref_Year"] = df_audit["Begin_Num"].where(
+        df_audit["Begin_Num"] >= 1900, df_audit["End_Num"]
+    )
+    df_audit["Decade"] = (df_audit["Ref_Year"] // 10 * 10).astype("Int64")
+
+    if NUDES_CSV.exists():
+        df_nudes = pd.read_csv(NUDES_CSV, low_memory=False)
+        for col in ["Is_Female_Nude", "Is_Male_Nude", "Is_Nude"]:
+            df_nudes[col] = df_nudes[col].fillna(False).astype(bool)
+        df_nudes["primaryImageSmall"] = (
+            df_nudes["primaryImageSmall"].fillna("").astype(str)
+        )
+    else:
+        df_nudes = df_audit[df_audit["Is_Nude"]].copy()
+        df_nudes["primaryImageSmall"] = ""
+
+    df_nudes["Artist_Clean"] = df_nudes["Artist Display Name"].apply(clean_pipe_text)
+    return df_audit, df_nudes
 
 
 df_audit, df_nudes = load_data()
 
-# primary dash
+# Primary Dashboard Header & Overview
 col_header_left, col_header_right = st.columns([2.3, 1.2])
 
 with col_header_left:
@@ -301,77 +346,103 @@ with col_header_left:
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="poster-subtitle"> Gender Disparities in the 20th & 21st Century Art of the Met Collection</div>',
+        '<div class="poster-subtitle">Gender Disparities in the 20th & 21st Century Art of the Met Collection</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f"""
+        <div class="context-banner">
+            <strong>Data Audit Scope:</strong> Automated Python &amp; SQL-style metadata audit of all
+            <strong>{len(df_audit):,}</strong> on-view 20th- and 21st-century artworks in The Met's Open Access
+            dataset (<strong>{(df_audit["Gender Category"].isin(["Female", "Male"])).sum():,}</strong> with
+            attributed creators; <strong>{(df_audit["Gender Category"] == "Unknown / Unattributed").sum():,}</strong>
+            unattributed/workshop works), paired with REST API asset retrieval for all
+            <strong>{df_audit["Is_Nude"].sum()}</strong> nude works on display.
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
-    # key metrics
-    named_works = df_audit[
-        df_audit["Gender Category"].isin(["Female", "Male"])
-    ].copy()
+    # Interactive Department Filter for Headline KPIs
+    dept_counts = df_audit["Department"].value_counts()
+    dept_options = ["All Departments (Museum-Wide Overview)"] + [
+        f"{dept} ({count} works)" for dept, count in dept_counts.items() if count >= 10
+    ]
+    selected_dept_label = st.selectbox(
+        "Filter Headline Metrics by Curatorial Department:",
+        options=dept_options,
+        index=0,
+    )
+
+    if selected_dept_label.startswith("All Departments"):
+        kpi_df = df_audit.copy()
+    else:
+        selected_dept = selected_dept_label.rsplit(" (", 1)[0]
+        kpi_df = df_audit[df_audit["Department"] == selected_dept].copy()
+
+    # Dynamic Key Metrics
+    named_works = kpi_df[kpi_df["Gender Category"].isin(["Female", "Male"])].copy()
     total_named = len(named_works)
     fem_works = len(named_works[named_works["Gender Category"] == "Female"])
     pct_fem_works = (fem_works / total_named) * 100 if total_named else 0.0
 
-    unique_artists = named_works.drop_duplicates(
-        subset=["Artist Display Name"]
-    ).copy()
+    unique_artists = named_works.drop_duplicates(subset=["Artist_Clean"]).copy()
     total_artists = len(unique_artists)
-    fem_artists = len(
-        unique_artists[unique_artists["Gender Category"] == "Female"]
-    )
-    pct_fem_artists = (
-        (fem_artists / total_artists) * 100 if total_artists else 0.0
-    )
+    fem_artists = len(unique_artists[unique_artists["Gender Category"] == "Female"])
+    pct_fem_artists = (fem_artists / total_artists) * 100 if total_artists else 0.0
 
-    nudes_all = df_audit[df_audit["Is_Nude"]]
+    nudes_all = kpi_df[kpi_df["Is_Nude"]]
     total_nudes = len(nudes_all)
-    fem_nudes = nudes_all["Is_Female_Nude"].sum()
+    fem_nudes = int(nudes_all["Is_Female_Nude"].sum())
+    male_nudes = int(nudes_all["Is_Male_Nude"].sum())
     pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
     m_col1, m_col2, m_col3 = st.columns(3)
     with m_col1:
         st.markdown(
             f"""
-            <div class="stat-card">
-                <div class="stat-number-red">{pct_fem_works:.1f}%</div>
-                <div class="stat-label">of artworks on display are by women</div>
-                <div class="stat-subtext">({fem_works} of {total_named} works)</div>
-            </div>
-            """,
+                <div class="stat-card">
+                    <div class="stat-number-red">{pct_fem_works:.1f}%</div>
+                    <div class="stat-label">of attributed works on view are by women</div>
+                    <div class="stat-subtext">{fem_works:,} of {total_named:,} attributed works ({len(kpi_df):,} total on view)</div>
+                </div>
+                """,
             unsafe_allow_html=True,
         )
 
     with m_col2:
         st.markdown(
             f"""
-            <div class="stat-card">
-                <div class="stat-number-red">{pct_fem_artists:.1f}%</div>
-                <div class="stat-label">of unique artists on display are women</div>
-                <div class="stat-subtext">({fem_artists} of {total_artists} individuals)</div>
-            </div>
-            """,
+                <div class="stat-card">
+                    <div class="stat-number-red">{pct_fem_artists:.1f}%</div>
+                    <div class="stat-label">of unique attributed artists are women</div>
+                    <div class="stat-subtext">{fem_artists:,} of {total_artists:,} unique creators</div>
+                </div>
+                """,
             unsafe_allow_html=True,
         )
 
     with m_col3:
+        nude_pct_disp = f"{pct_fem_nudes:.1f}%" if total_nudes > 0 else "N/A"
+        nude_sub_disp = (
+            f"{fem_nudes} of {total_nudes} nude works ({male_nudes} depict male nudes)"
+            if total_nudes > 0
+            else "0 nude works on view in this department"
+        )
         st.markdown(
             f"""
-            <div class="stat-card">
-                <div class="stat-number-red">{pct_fem_nudes:.1f}%</div>
-                <div class="stat-label">of nude artworks contain female subjects</div>
-                <div class="stat-subtext">({fem_nudes} female vs {nudes_all['Is_Male_Nude'].sum()} male)</div>
-            </div>
-            """,
+                <div class="stat-card">
+                    <div class="stat-number-red">{nude_pct_disp}</div>
+                    <div class="stat-label">of nude artworks depict female subjects</div>
+                    <div class="stat-subtext">{nude_sub_disp}</div>
+                </div>
+                """,
             unsafe_allow_html=True,
         )
 
-
-    # place on left
-
-    st.markdown("<br>", unsafe_allow_html=True)
+    # Chart 1: Department Comparison with Sample Sizes
     st.markdown(
-        '<div class="section-header" style="margin-top:0;">Female Artists vs. Female Nudes by Department</div>',
+        '<div class="section-header">Female Creators vs. Female Nudes by Department</div>',
         unsafe_allow_html=True,
     )
 
@@ -383,26 +454,29 @@ with col_header_left:
         sub_named = sub[sub["Gender Category"].isin(["Female", "Male"])]
         sub_nudes = sub[sub["Is_Nude"]]
 
-        pct_f_artists = (
-            (sub_named["Gender Category"] == "Female").mean() * 100
-            if not sub_named.empty
-            else 0.0
-        )
-        pct_f_nudes = (
-            (sub_nudes["Is_Female_Nude"].sum() / len(sub_nudes)) * 100
-            if not sub_nudes.empty
-            else 0.0
-        )
+        f_art_cnt = int((sub_named["Gender Category"] == "Female").sum())
+        n_art_cnt = len(sub_named)
+        pct_f_artists = (f_art_cnt / n_art_cnt) * 100 if n_art_cnt else 0.0
+
+        f_nude_cnt = int(sub_nudes["Is_Female_Nude"].sum())
+        n_nude_cnt = len(sub_nudes)
+        pct_f_nudes = (f_nude_cnt / n_nude_cnt) * 100 if n_nude_cnt else 0.0
 
         dept_rows.append({
             "Department": dept,
-            "Metric": "% of Female Artists on View",
+            "Metric": "% of Attributed Works by Women",
             "Percentage": round(pct_f_artists, 1),
+            "Count_Detail": f"{f_art_cnt} of {n_art_cnt} attributed works",
         })
         dept_rows.append({
             "Department": dept,
-            "Metric": "% of Female Nudes On View",
+            "Metric": "% of Nude Works Depicting Women",
             "Percentage": round(pct_f_nudes, 1),
+            "Count_Detail": (
+                f"{f_nude_cnt} of {n_nude_cnt} nude works"
+                if n_nude_cnt > 0
+                else "0 nude works on view"
+            ),
         })
 
     chart_df = pd.DataFrame(dept_rows)
@@ -441,8 +515,8 @@ with col_header_left:
                 "Metric:N",
                 scale=alt.Scale(
                     domain=[
-                        "% of Female Artists on View",
-                        "% of Female Nudes On View",
+                        "% of Attributed Works by Women",
+                        "% of Nude Works Depicting Women",
                     ],
                     range=["#000000", "#E00000"],
                 ),
@@ -458,83 +532,171 @@ with col_header_left:
             ),
             tooltip=[
                 alt.Tooltip("Department:N", title="Department"),
-                alt.Tooltip("Metric:N", title="Category"),
+                alt.Tooltip("Metric:N", title="Metric"),
                 alt.Tooltip("Percentage:Q", format=".1f", title="% Share"),
+                alt.Tooltip("Count_Detail:N", title="Sample Size (n)"),
             ],
         )
-        .properties(height=340, background="#FFE800")
+        .properties(height=320, background="#FFE800")
         .configure_view(strokeOpacity=0)
     )
 
     st.altair_chart(chart, use_container_width=True)
 
 with col_header_right:
-  local_img_candidates = [
-      BASE_DIR / "figure_sketch2.PNG",
-      BASE_DIR / "figure_sketch2.png",
-      BASE_DIR / "assets" / "figure_sketch2.PNG",
-      BASE_DIR / "assets" / "figure_sketch2.png",
-  ]
-  found_img = next((p for p in local_img_candidates if p.exists()), None)
+    local_img_candidates = [
+        BASE_DIR / "figure_sketch2.PNG",
+        BASE_DIR / "figure_sketch2.png",
+        BASE_DIR / "assets" / "figure_sketch2.PNG",
+        BASE_DIR / "assets" / "figure_sketch2.png",
+    ]
+    found_img = next((p for p in local_img_candidates if p.exists()), None)
 
-  if found_img:
-    st.image(str(found_img), use_container_width=True)
-  else:
-    st.markdown(
-        """
+    if found_img:
+        st.image(str(found_img), use_container_width=True)
+    else:
+        st.markdown(
+            """
             <div style="border: 4px solid #000; padding: 30px; background: #000; color: #FFE800; text-align: center; box-shadow: 6px 6px 0px #000;">
                 <h1 style="font-size: 3.5rem; margin: 0;">🦍</h1>
                 <p style="font-weight: 900; margin: 5px 0 0 0; text-transform: uppercase;">
-                    Place figure_sketch.PNG in your root project folder to render here
+                    Place figure_sketch2.PNG in your root project folder to render here
                 </p>
             </div>
             """,
-        unsafe_allow_html=True,
+            unsafe_allow_html=True,
+        )
+
+# Chart 2: Decade Trend Across the 20th & 21st Centuries
+st.markdown(
+    '<div class="section-header">Historical Trajectory: Share of On-View Works by Women (1900s–2020s)</div>',
+    unsafe_allow_html=True,
+)
+
+decade_named = df_audit[
+    (df_audit["Gender Category"].isin(["Female", "Male"]))
+    & (df_audit["Decade"].notna())
+    & (df_audit["Decade"] >= 1900)
+    & (df_audit["Decade"] <= 2020)
+    ].copy()
+
+decade_summary = (
+    decade_named.groupby("Decade")
+    .agg(
+        Total_Attributed=("Object ID", "count"),
+        Female_Works=("Gender Category", lambda s: (s == "Female").sum()),
     )
+    .reset_index()
+)
+decade_summary["Pct_Female"] = (
+        decade_summary["Female_Works"] / decade_summary["Total_Attributed"] * 100
+).round(1)
+decade_summary["Decade_Label"] = decade_summary["Decade"].astype(str) + "s"
+decade_summary["Sample_Info"] = (
+        decade_summary["Female_Works"].astype(str)
+        + " of "
+        + decade_summary["Total_Attributed"].astype(str)
+        + " attributed works"
+)
 
-# gallery
+decade_bars = (
+    alt.Chart(decade_summary)
+    .mark_bar(color="#000000", stroke="#000000", strokeWidth=1.5)
+    .encode(
+        x=alt.X(
+            "Decade_Label:N",
+            title="Creation Decade",
+            axis=alt.Axis(
+                labelColor="#000",
+                labelFontWeight="bold",
+                titleColor="#000",
+                titleFontWeight="bold",
+                labelAngle=0,
+            ),
+        ),
+        y=alt.Y(
+            "Pct_Female:Q",
+            title="% of Attributed Works by Women",
+            scale=alt.Scale(domain=[0, 50]),
+            axis=alt.Axis(
+                labelColor="#000",
+                titleColor="#000",
+                titleFontWeight="bold",
+                grid=True,
+                gridColor="#d4c000",
+            ),
+        ),
+        tooltip=[
+            alt.Tooltip("Decade_Label:N", title="Decade"),
+            alt.Tooltip("Pct_Female:Q", format=".1f", title="% by Women"),
+            alt.Tooltip("Sample_Info:N", title="Sample Size (n)"),
+        ],
+    )
+)
 
+decade_labels = decade_bars.mark_text(
+    align="center",
+    baseline="bottom",
+    dy=-4,
+    fontWeight="bold",
+    color="#E00000",
+    fontSize=12,
+).encode(text=alt.Text("Pct_Female:Q", format=".1f"))
+
+decade_chart = (
+    (decade_bars + decade_labels)
+    .properties(height=230, background="#FFE800")
+    .configure_view(strokeOpacity=0)
+)
+
+st.altair_chart(decade_chart, use_container_width=True)
+
+# Gallery Section
 st.markdown(
     '<div class="section-header">On-View Nude Artworks</div>',
     unsafe_allow_html=True,
 )
 
-col_filt1, col_filt2 = st.columns([1, 2])
+col_filt1, col_filt2 = st.columns([1.2, 1.8])
 with col_filt1:
     subject_filter = st.radio(
         "Filter Gallery by Subject:",
-        ["All Nudes", "Female Nude Subjects", "Male Nude Subjects"],
+        ["All Nudes (115)", "Female Nude Subjects (89)", "Male Nude Subjects (29)"],
         horizontal=True,
     )
 
 gallery_items = df_nudes.copy()
-if subject_filter == "Female Nudes Only":
+if subject_filter.startswith("Female Nude"):
     gallery_items = gallery_items[gallery_items["Is_Female_Nude"] == True]
-elif subject_filter == "Male Nudes Only":
+elif subject_filter.startswith("Male Nude"):
     gallery_items = gallery_items[gallery_items["Is_Male_Nude"] == True]
 
-gallery_items["has_photo"] = gallery_items["primaryImageSmall"].fillna("").astype(str).str.startswith("http")
-gallery_items = gallery_items.sort_values(by="has_photo", ascending=False).reset_index(drop=True)
+gallery_items["has_photo"] = (
+    gallery_items["primaryImageSmall"].fillna("").astype(str).str.startswith("http")
+)
+gallery_items = gallery_items.sort_values(
+    by="has_photo", ascending=False
+).reset_index(drop=True)
 
 with col_filt2:
     with_img_count = int(gallery_items["has_photo"].sum())
     st.markdown(
         f"<div style='font-weight: 800; padding-top: 10px; color: #000;'>"
-        f"Displaying {len(gallery_items)} works ({with_img_count} with photography up top, "
-        f"{len(gallery_items) - with_img_count} text cards below).</div>",
+        f"Displaying {len(gallery_items)} works ({with_img_count} public-domain photos up top, "
+        f"{len(gallery_items) - with_img_count} rights-restricted text cards below). "
+        f"Note: 3 works depict both female and male nudes.</div>",
         unsafe_allow_html=True,
     )
 
-# cards
+# Render Gallery Cards
 cards_html = ['<div class="gallery-grid">']
 
 for _, item in gallery_items.iterrows():
     title_raw = str(item.get("Title", "Untitled"))
     title_esc = html.escape(title_raw)
-    artist_esc = html.escape(str(item.get("Artist Display Name", "Unknown")))
+    artist_esc = html.escape(str(item.get("Artist_Clean", "Unknown")))
     dept_esc = html.escape(str(item.get("Department", "Unknown")))
-    gallery_esc = html.escape(str(item.get("Gallery Number", "On View")))
-    gender_esc = html.escape(str(item.get("Gender Category", "Male")))
+    gender_esc = html.escape(str(item.get("Gender Category", "Unknown")))
     img_url = str(item.get("primaryImageSmall", ""))
     has_photo = item.get("has_photo", False)
 
@@ -542,8 +704,16 @@ for _, item in gallery_items.iterrows():
     begin_d = item.get("Object Begin Date", "")
     end_d = item.get("Object End Date", "")
     try:
-        b_val = int(float(begin_d)) if pd.notna(begin_d) and str(begin_d).strip() != "" else None
-        e_val = int(float(end_d)) if pd.notna(end_d) and str(end_d).strip() != "" else None
+        b_val = (
+            int(float(begin_d))
+            if pd.notna(begin_d) and str(begin_d).strip() != ""
+            else None
+        )
+        e_val = (
+            int(float(end_d))
+            if pd.notna(end_d) and str(end_d).strip() != ""
+            else None
+        )
         if b_val and e_val:
             date_str = f"{b_val}" if b_val == e_val else f"{b_val}–{e_val}"
         elif e_val:
@@ -555,11 +725,15 @@ for _, item in gallery_items.iterrows():
     except (ValueError, TypeError):
         date_str = "Date n/a"
 
-    subject_class = (
-        "Female Nude"
-        if item["Is_Female_Nude"]
-        else ("Male Nude" if item["Is_Male_Nude"] else "Unspecified Nude")
-    )
+    if item["Is_Female_Nude"] and item["Is_Male_Nude"]:
+        subject_class = "Female & Male Nudes"
+    elif item["Is_Female_Nude"]:
+        subject_class = "Female Nude"
+    elif item["Is_Male_Nude"]:
+        subject_class = "Male Nude"
+    else:
+        subject_class = "Unspecified Nude"
+
     subject_badge = (
         f'<span class="badge-subject-fem">{subject_class}</span>'
         if item["Is_Female_Nude"]
@@ -570,50 +744,71 @@ for _, item in gallery_items.iterrows():
         media_block = f'<img src="{img_url}" loading="lazy" alt="{title_esc}" />'
     else:
         media_block = f"""
-        <div class="no-photo-card">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <div class="no-photo-badge">Rights Restricted</div>
-                    <span style="font-size: 0.75rem; font-weight: 800; color: #FFE800;">{date_str}</span>
+            <div class="no-photo-card">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="no-photo-badge">Rights Restricted</div>
+                        <span style="font-size: 0.75rem; font-weight: 800; color: #FFE800;">{date_str}</span>
+                    </div>
+                    <div class="no-photo-title">{title_esc[:55]}{'...' if len(title_raw) > 55 else ''}</div>
                 </div>
-                <div class="no-photo-title">{title_esc[:55]}{'...' if len(title_raw) > 55 else ''}</div>
+                <div class="no-photo-body">
+                    <div><strong>By:</strong> {artist_esc} ({gender_esc})</div>
+                    <div><strong>Subject:</strong> {subject_badge}</div>
+                </div>
             </div>
-            <div class="no-photo-body">
-                <div><strong>By:</strong> {artist_esc} ({gender_esc})</div>
-                <div><strong>Subject:</strong> {subject_badge}</div>
-            </div>
-        </div>
-        """
+            """
 
-    cards_html.append(f"""
-        <div class="artwork-container">
-            {media_block}
-            <div class="artwork-tooltip">
-                <div style="font-size: 0.9rem; font-weight: 900; margin-bottom: 4px; color: #FFF;">{title_esc}</div>
-                <div><strong>Date:</strong> {date_str}</div>
-                <div><strong>Artist:</strong> {artist_esc} (<span class="badge-female">{gender_esc}</span>)</div>
-                <div><strong>Subject:</strong> {subject_badge}</div>
-                <div><strong>Department:</strong> {dept_esc}</div>
+    cards_html.append(
+        f"""
+            <div class="artwork-container">
+                {media_block}
+                <div class="artwork-tooltip">
+                    <div style="font-size: 0.88rem; font-weight: 900; margin-bottom: 4px; color: #FFF;">{title_esc}</div>
+                    <div><strong>Date:</strong> {date_str}</div>
+                    <div><strong>Artist:</strong> {artist_esc} (<span class="badge-female">{gender_esc}</span>)</div>
+                    <div><strong>Subject:</strong> {subject_badge}</div>
+                    <div><strong>Department:</strong> {dept_esc}</div>
+                </div>
             </div>
-        </div>
-    """)
+        """
+    )
 
 cards_html.append("</div>")
-
 st.html("".join(cards_html))
 
+# Methodology & Limitations Expander
+with st.expander("Methodology, Data Pipeline & Analytical Limitations"):
+    st.markdown(
+        """
+        **1. Data Ingestion & Cohort Definition (`ingestion.py`)**
+        * **Source:** Streamed in 2,500-row chunks directly from The Met's Open Access `MetObjects.csv` (~480,000+ records) via Git LFS.
+        * **On-View Filter:** Restricted to objects with an active `Gallery Number` at the time of extraction.
+        * **Era Filter:** Filtered to 20th- and 21st-century works (`Object Begin Date >= 1900` or `Object End Date >= 1900`), yielding **2,888 on-view artworks**.
+
+        **2. Creator Gender & Subject Classification**
+        * **Artist Gender Schema:** The Met's Open Access dataset explicitly populates `Artist Gender` only for `"Female"` creators (including pipe-delimited slots such as `"|Female"` for collaborative works) and leaves male creators blank. Records matching `"unknown"`, `"anonymous"`, `"unidentified"`, `"workshop"`, or `"school of"` were separated into **Unknown / Unattributed (627 works)**; remaining attributed records (**2,261 works**) were classified as **Female (182)** or **Male (2,079)**.
+        * **Nude Subject Detection:** Parsed curated Met subject `Tags` using word-boundary regular expressions (`\\bfemale nudes?\\b`, `\\bmale nudes?\\b`, `\\bnudes?\\b`), identifying **115 on-view nude artworks** (**89** depicting female nudes, **29** depicting male nudes, including **3** works tagged with both).
+
+        **3. Image Retrieval & Limitations (`pull_images.py`)**
+        * **Public Domain vs. Copyright:** Queried the Met Collection REST API (`/public/collection/v1/objects/{id}`) for all 115 nude works. Because 20th/21st-century works frequently remain under copyright, **54** returned open-access photography while **61** are rendered as metadata cards.
+        * **Multi-Party Metadata Limitation:** Pipe-delimited attributions (e.g., `"Edgar Degas|A.-A. Hébrard et Cie"` or design studios/collectives where `Artist Gender` is unpopulated) default to `"Male"` under the Met's sparse gender schema rather than being parsed into individual vs. corporate entities.
+        """
+    )
+
+# Footer
 st.markdown(
     """
     <div class="poster-footer">
         <div>
-            <strong>DATA SOURCE:</strong> <a href="https://github.com/metmuseum/openaccess" target="_blank">The Metropolitan Museum of Art Open Access CSV</a> & <a href="https://metmuseum.github.io/" target="_blank">REST Collection API</a>
+            <strong>DATA SOURCE:</strong> <a href="https://github.com/metmuseum/openaccess" target="_blank">The Metropolitan Museum of Art Open Access CSV</a> &amp; <a href="https://metmuseum.github.io/" target="_blank">REST Collection API</a>
             &nbsp;|&nbsp;
-            <strong>ILLUSTRATION:</strong> Destiny Brewington (<a href="https://github.com/destinykb" target="_blank">GitHub</a>)
+            <strong>ILLUSTRATION &amp; CODE:</strong> Destiny Brewington (<a href="https://github.com/destinykb" target="_blank">GitHub</a>)
             &nbsp;|&nbsp;
             <strong>AESTHETIC INSPIRATION:</strong> Guerrilla Girls, <em>Do women have to be naked to get into the Met. Museum?</em> (1989)
         </div>
         <div class="footer-tagline">
-            Destiny Brewington, October 2026
+            Destiny Brewington, Updated 2026
         </div>
     </div>
     """,
