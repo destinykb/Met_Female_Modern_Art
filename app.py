@@ -21,8 +21,8 @@ st.markdown(
         .block-container {
             padding-top: 1.25rem !important;
             padding-bottom: 1.5rem !important;
-            padding-left: 2.3rem !important;
-            padding-right: 2.3rem !important;
+            padding-left: 2.2rem !important;
+            padding-right: 2.2rem !important;
             max-width: 100% !important;
         }
         header[data-testid="stHeader"] {
@@ -107,19 +107,19 @@ st.markdown(
             letter-spacing: 0.3px;
         }
 
-        /* Right-column Figure Illustration sized to align bottom with left charts */
+        /* Right-column Figure Illustration sized taller & narrower to match chart baseline */
         .hero-figure-wrap {
             display: flex;
             justify-content: center;
             align-items: flex-end;
             height: 100%;
-            padding-top: 4px;
+            padding-top: 2px;
         }
         .hero-figure-wrap img {
-            max-height: 485px;
-            width: auto;
-            max-width: 100%;
+            height: 515px;
+            width: 100%;
             object-fit: contain;
+            object-position: bottom center;
             display: block;
         }
 
@@ -399,9 +399,9 @@ male_nudes = int(nudes_all["Is_Male_Nude"].sum())
 pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
 # ==========================================
-# TOP TIER: TITLE + KPIs + CHARTS | DRAWING
+# TOP TIER: TITLE + KPIs + CHARTS | NARROWER, TALLER DRAWING
 # ==========================================
-col_header_left, col_header_right = st.columns([2.4, 1.1])
+col_header_left, col_header_right = st.columns([2.75, 0.85])
 
 with col_header_left:
     st.markdown(
@@ -479,16 +479,20 @@ with col_header_left:
                 "Department": dept,
                 "Metric": "% Works by Women",
                 "Percentage": round(pct_f_artists, 1),
-                "Count_Detail": f"{f_art_cnt} of {n_art_cnt} attributed works",
+                "Summary": (
+                    f"In {dept}, {pct_f_artists:.1f}% of attributed works on view "
+                    f"({f_art_cnt} of {n_art_cnt}) are by women."
+                ),
             })
             dept_rows.append({
                 "Department": dept,
                 "Metric": "% Nudes Depicting Women",
                 "Percentage": round(pct_f_nudes, 1),
-                "Count_Detail": (
-                    f"{f_nude_cnt} of {n_nude_cnt} nude works"
+                "Summary": (
+                    f"In {dept}, {pct_f_nudes:.1f}% of on-view nude artworks "
+                    f"({f_nude_cnt} of {n_nude_cnt}) depict female subjects."
                     if n_nude_cnt > 0
-                    else "0 nude works on view"
+                    else f"In {dept}, there are 0 nude artworks currently on view."
                 ),
             })
 
@@ -521,7 +525,7 @@ with col_header_left:
                         labelColor="#000",
                         labelFontSize=11,
                         labelFontWeight="bold",
-                        labelLimit=225,
+                        labelLimit=240,
                         tickColor="#000",
                     ),
                 ),
@@ -542,14 +546,9 @@ with col_header_left:
                         offset=2,
                     ),
                 ),
-                tooltip=[
-                    alt.Tooltip("Department:N", title="Department"),
-                    alt.Tooltip("Metric:N", title="Metric"),
-                    alt.Tooltip("Percentage:Q", format=".1f", title="% Share"),
-                    alt.Tooltip("Count_Detail:N", title="Sample Size (n)"),
-                ],
+                tooltip=[alt.Tooltip("Summary:N", title="Department Finding")],
             )
-            .properties(height=245, background="#FFE800")
+            .properties(height=250, background="#FFE800")
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(dept_chart, use_container_width=True)
@@ -582,14 +581,15 @@ with col_header_left:
             decade_summary["Decade"] % 100
         ).astype(str).str.zfill(2)
         decade_summary["Decade_Full"] = decade_summary["Decade"].astype(str) + "s"
-        decade_summary["Sample_Info"] = (
-            decade_summary["Female_Works"].astype(str)
-            + " of "
-            + decade_summary["Total_Attributed"].astype(str)
-            + " attributed works"
+        decade_summary["Summary"] = decade_summary.apply(
+            lambda r: (
+                f"In the {r['Decade_Full']}, {r['Pct_Female']:.1f}% of attributed works on view "
+                f"({int(r['Female_Works'])} of {int(r['Total_Attributed'])}) were created by women."
+            ),
+            axis=1,
         )
 
-        decade_bars = (
+        decade_chart = (
             alt.Chart(decade_summary)
             .mark_bar(color="#000000", stroke="#000000", strokeWidth=1.3)
             .encode(
@@ -621,26 +621,9 @@ with col_header_left:
                         gridColor="#d4c000",
                     ),
                 ),
-                tooltip=[
-                    alt.Tooltip("Decade_Full:N", title="Decade"),
-                    alt.Tooltip("Pct_Female:Q", format=".1f", title="% by Women"),
-                    alt.Tooltip("Sample_Info:N", title="Sample Size (n)"),
-                ],
+                tooltip=[alt.Tooltip("Summary:N", title="Decade Finding")],
             )
-        )
-
-        decade_labels = decade_bars.mark_text(
-            align="center",
-            baseline="bottom",
-            dy=-3,
-            fontWeight="bold",
-            color="#E00000",
-            fontSize=10,
-        ).encode(text=alt.Text("Pct_Female:Q", format=".0f"))
-
-        decade_chart = (
-            (decade_bars + decade_labels)
-            .properties(height=245, background="#FFE800")
+            .properties(height=250, background="#FFE800")
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(decade_chart, use_container_width=True)
