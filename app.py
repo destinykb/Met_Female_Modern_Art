@@ -1,3 +1,4 @@
+import base64
 import html
 from pathlib import Path
 import altair as alt
@@ -16,12 +17,12 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        /* Compact Streamlit viewport padding so hero fits above the fold */
+        /* Compact Streamlit viewport padding so hero fits cleanly above the fold */
         .block-container {
-            padding-top: 1.25rem !important;
+            padding-top: 1.35rem !important;
             padding-bottom: 1.5rem !important;
-            padding-left: 2.2rem !important;
-            padding-right: 2.2rem !important;
+            padding-left: 2.4rem !important;
+            padding-right: 2.4rem !important;
             max-width: 100% !important;
         }
         header[data-testid="stHeader"] {
@@ -36,107 +37,116 @@ st.markdown(
             font-family: 'Helvetica Neue', 'Arial Black', sans-serif;
         }
 
-        /* Compact Header typography */
+        /* Poster Header typography */
         .poster-title {
-            font-size: 2.55rem !important;
+            font-size: 2.9rem !important;
             font-weight: 900 !important;
             line-height: 0.98 !important;
-            letter-spacing: -1.2px;
+            letter-spacing: -1.4px;
             color: #000000;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
             text-transform: lowercase;
         }
         .poster-title span.italic-sub {
             font-style: italic;
             text-decoration: underline;
-            text-underline-offset: 4px;
+            text-underline-offset: 5px;
         }
         .poster-subtitle {
-            font-size: 0.98rem !important;
+            font-size: 1.08rem !important;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.9px;
             color: #000000;
-            border-bottom: 3.5px solid #000000;
-            padding-bottom: 4px;
-            margin-bottom: 0.65rem;
+            border-bottom: 4px solid #000000;
+            padding-bottom: 5px;
+            margin-bottom: 0.85rem;
         }
 
-        /* Align right illustration cleanly with top edge */
-        div[data-testid="column"]:nth-of-type(2) {
-            margin-top: -4px;
-        }
-
-        /* Compact Red Callout Metrics */
+        /* Red Callout Metrics matching original poster colorway */
         .stat-card {
             background-color: #FFE800;
-            border: 2px solid #000000;
-            padding: 7px 10px;
-            box-shadow: 2.5px 2.5px 0px #000000;
+            border: 2.5px solid #000000;
+            padding: 10px 12px;
+            box-shadow: 3px 3px 0px #000000;
             height: 100%;
         }
         .stat-number-red {
-            font-size: 2.4rem;
+            font-size: 2.75rem;
             font-weight: 900;
             line-height: 0.95;
             color: #E00000 !important;
             letter-spacing: -1px;
         }
         .stat-label {
-            font-size: 0.78rem;
+            font-size: 0.86rem;
             font-weight: 900;
-            line-height: 1.15;
-            margin-top: 5px;
+            line-height: 1.18;
+            margin-top: 7px;
             color: #000000;
             text-transform: uppercase;
         }
         .stat-subtext {
-            font-size: 0.72rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            margin-top: 4px;
+            margin-top: 5px;
             color: #111111;
-            line-height: 1.2;
+            line-height: 1.22;
         }
 
-        /* Compact Sub-headers inside Hero */
+        /* Sub-headers inside Hero */
         .mini-chart-header {
-            font-size: 0.95rem;
+            font-size: 1.05rem;
             font-weight: 900;
             text-transform: uppercase;
-            border-bottom: 3px solid #000000;
-            padding-bottom: 2px;
-            margin-top: 0.55rem;
-            margin-bottom: 0.35rem;
+            border-bottom: 3.5px solid #000000;
+            padding-bottom: 3px;
+            margin-top: 0.85rem;
+            margin-bottom: 0.45rem;
             color: #000000;
             letter-spacing: 0.3px;
         }
 
-        /* Then vs. Now Guerrilla Girls Callout Strip */
-        .then-now-strip {
+        /* Right-column Figure Illustration + Stacked Then vs. Now Box */
+        .hero-figure-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -4px;
+            margin-bottom: 0.55rem;
+        }
+        .hero-figure-wrap img {
+            max-height: 415px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .then-now-stack {
             background-color: #000000;
             color: #FFE800;
             border: 2.5px solid #000000;
-            padding: 8px 12px;
-            margin-top: 0.35rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            font-size: 0.76rem;
-            line-height: 1.3;
+            padding: 11px 13px;
+            box-shadow: 3.5px 3.5px 0px #000000;
+            font-size: 0.78rem;
+            line-height: 1.34;
         }
-        .then-now-col {
-            border-left: 3px solid #E00000;
+        .then-now-block {
+            border-left: 3.5px solid #FFE800;
             padding-left: 9px;
         }
-        .then-now-col:first-child {
-            border-left: 3px solid #FFE800;
+        .then-now-block.now-block {
+            border-left: 3.5px solid #E00000;
+            margin-top: 9px;
+            padding-top: 7px;
+            border-top: 1px solid #333333;
         }
         .then-now-tag {
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: #FFFFFF;
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             margin-bottom: 2px;
         }
         .then-now-tag span {
@@ -145,12 +155,12 @@ st.markdown(
 
         /* Gallery & Lower Section Headers */
         .section-header {
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             font-weight: 900;
             text-transform: uppercase;
             border-bottom: 4px solid #000000;
             padding-bottom: 4px;
-            margin-top: 1.4rem;
+            margin-top: 1.6rem;
             margin-bottom: 0.9rem;
             color: #000000;
         }
@@ -368,10 +378,27 @@ def load_data():
 
 df_audit, df_nudes = load_data()
 
+# Compute Hero Metrics Upfront
+named_works = df_audit[df_audit["Gender Category"].isin(["Female", "Male"])].copy()
+total_named = len(named_works)
+fem_works = len(named_works[named_works["Gender Category"] == "Female"])
+pct_fem_works = (fem_works / total_named) * 100 if total_named else 0.0
+
+unique_artists = named_works.drop_duplicates(subset=["Artist_Clean"]).copy()
+total_artists = len(unique_artists)
+fem_artists = len(unique_artists[unique_artists["Gender Category"] == "Female"])
+pct_fem_artists = (fem_artists / total_artists) * 100 if total_artists else 0.0
+
+nudes_all = df_audit[df_audit["Is_Nude"]]
+total_nudes = len(nudes_all)
+fem_nudes = int(nudes_all["Is_Female_Nude"].sum())
+male_nudes = int(nudes_all["Is_Male_Nude"].sum())
+pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
+
 # ==========================================
-# HERO SECTION (DESIGNED TO FIT ABOVE FOLD)
+# HERO SECTION (ABOVE THE FOLD)
 # ==========================================
-col_header_left, col_header_right = st.columns([2.45, 1.05])
+col_header_left, col_header_right = st.columns([2.35, 1.15])
 
 with col_header_left:
     st.markdown(
@@ -379,26 +406,9 @@ with col_header_left:
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="poster-subtitle">Data Audit of Gender Disparities in 20th & 21st Century Art on View at The Met</div>',
+        '<div class="poster-subtitle">Gender Disparities in the 20th & 21st Century Art of the Met Collection</div>',
         unsafe_allow_html=True,
     )
-
-    # Key Metrics
-    named_works = df_audit[df_audit["Gender Category"].isin(["Female", "Male"])].copy()
-    total_named = len(named_works)
-    fem_works = len(named_works[named_works["Gender Category"] == "Female"])
-    pct_fem_works = (fem_works / total_named) * 100 if total_named else 0.0
-
-    unique_artists = named_works.drop_duplicates(subset=["Artist_Clean"]).copy()
-    total_artists = len(unique_artists)
-    fem_artists = len(unique_artists[unique_artists["Gender Category"] == "Female"])
-    pct_fem_artists = (fem_artists / total_artists) * 100 if total_artists else 0.0
-
-    nudes_all = df_audit[df_audit["Is_Nude"]]
-    total_nudes = len(nudes_all)
-    fem_nudes = int(nudes_all["Is_Female_Nude"].sum())
-    male_nudes = int(nudes_all["Is_Male_Nude"].sum())
-    pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
     m_col1, m_col2, m_col3 = st.columns(3)
     with m_col1:
@@ -437,7 +447,7 @@ with col_header_left:
             unsafe_allow_html=True,
         )
 
-    # Side-by-Side Compact Charts
+    # Side-by-Side Analytical Charts
     chart_col1, chart_col2 = st.columns([1.35, 1.0])
 
     with chart_col1:
@@ -446,7 +456,7 @@ with col_header_left:
             unsafe_allow_html=True,
         )
 
-        top_depts = df_audit["Department"].value_counts().head(6).index.tolist()
+        top_depts = df_audit["Department"].value_counts().head(7).index.tolist()
         dept_rows = []
 
         for dept in top_depts:
@@ -483,16 +493,19 @@ with col_header_left:
 
         dept_chart = (
             alt.Chart(chart_df)
-            .mark_bar(stroke="#000000", strokeWidth=1.2)
+            .mark_bar(stroke="#000000", strokeWidth=1.3)
             .encode(
                 x=alt.X(
                     "Percentage:Q",
-                    title=None,
+                    title="Percentage (%)",
                     scale=alt.Scale(domain=[0, 100]),
                     axis=alt.Axis(
                         tickColor="#000",
                         labelColor="#000",
-                        labelFontSize=10,
+                        titleColor="#000",
+                        titleFontSize=11,
+                        titleFontWeight="bold",
+                        labelFontSize=10.5,
                         grid=True,
                         gridColor="#d4c000",
                     ),
@@ -503,9 +516,9 @@ with col_header_left:
                     sort="-x",
                     axis=alt.Axis(
                         labelColor="#000",
-                        labelFontSize=10.5,
+                        labelFontSize=11,
                         labelFontWeight="bold",
-                        labelLimit=210,
+                        labelLimit=225,
                         tickColor="#000",
                     ),
                 ),
@@ -521,7 +534,7 @@ with col_header_left:
                         orient="bottom",
                         direction="horizontal",
                         labelColor="#000000",
-                        labelFontSize=10.5,
+                        labelFontSize=11,
                         labelFontWeight="bold",
                         offset=2,
                     ),
@@ -533,7 +546,7 @@ with col_header_left:
                     alt.Tooltip("Count_Detail:N", title="Sample Size (n)"),
                 ],
             )
-            .properties(height=210, background="#FFE800")
+            .properties(height=275, background="#FFE800")
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(dept_chart, use_container_width=True)
@@ -575,26 +588,32 @@ with col_header_left:
 
         decade_bars = (
             alt.Chart(decade_summary)
-            .mark_bar(color="#000000", stroke="#000000", strokeWidth=1.2)
+            .mark_bar(color="#000000", stroke="#000000", strokeWidth=1.3)
             .encode(
                 x=alt.X(
                     "Decade_Short:N",
-                    title=None,
+                    title="Creation Decade",
                     sort=list(decade_summary["Decade_Short"]),
                     axis=alt.Axis(
                         labelColor="#000",
                         labelFontWeight="bold",
-                        labelFontSize=9.5,
+                        labelFontSize=10,
+                        titleColor="#000",
+                        titleFontSize=11,
+                        titleFontWeight="bold",
                         labelAngle=0,
                     ),
                 ),
                 y=alt.Y(
                     "Pct_Female:Q",
-                    title=None,
+                    title="% by Women",
                     scale=alt.Scale(domain=[0, 50]),
                     axis=alt.Axis(
                         labelColor="#000",
-                        labelFontSize=10,
+                        labelFontSize=10.5,
+                        titleColor="#000",
+                        titleFontSize=11,
+                        titleFontWeight="bold",
                         grid=True,
                         gridColor="#d4c000",
                     ),
@@ -610,35 +629,18 @@ with col_header_left:
         decade_labels = decade_bars.mark_text(
             align="center",
             baseline="bottom",
-            dy=-2,
+            dy=-3,
             fontWeight="bold",
             color="#E00000",
-            fontSize=9.5,
+            fontSize=10,
         ).encode(text=alt.Text("Pct_Female:Q", format=".0f"))
 
         decade_chart = (
             (decade_bars + decade_labels)
-            .properties(height=210, background="#FFE800")
+            .properties(height=275, background="#FFE800")
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(decade_chart, use_container_width=True)
-
-    # Then vs. Now Guerrilla Girls Callout Strip anchoring the bottom of the hero
-    st.markdown(
-        f"""
-        <div class="then-now-strip">
-            <div class="then-now-col">
-                <div class="then-now-tag">THEN — 1989 GUERRILLA GIRLS POSTER</div>
-                <div>In their landmark 1989 gallery count of The Met's Modern Art sections, fewer than <strong>5%</strong> of displayed artists were women, while <strong>85%</strong> of the nudes were female.</div>
-            </div>
-            <div class="then-now-col">
-                <div class="then-now-tag">NOW — <span>2026 OPEN ACCESS AUDIT</span></div>
-                <div>Re-auditing all <strong>{len(df_audit):,}</strong> on-view 20th/21st-century works via Python &amp; The Met API shows women represent <strong>{pct_fem_works:.1f}%</strong> of attributed works (<strong>{pct_fem_artists:.1f}%</strong> of creators), while <strong>{pct_fem_nudes:.1f}%</strong> of nudes remain female.</div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 with col_header_right:
     local_img_candidates = [
@@ -650,19 +652,41 @@ with col_header_right:
     found_img = next((p for p in local_img_candidates if p.exists()), None)
 
     if found_img:
-        st.image(str(found_img), use_container_width=True)
+        img_b64 = base64.b64encode(found_img.read_bytes()).decode("utf-8")
+        mime = "image/png"
+        st.markdown(
+            f'<div class="hero-figure-wrap"><img src="data:{mime};base64,{img_b64}" alt="Figure Study" /></div>',
+            unsafe_allow_html=True,
+        )
     else:
         st.markdown(
             """
-            <div style="border: 4px solid #000; padding: 30px; background: #000; color: #FFE800; text-align: center; box-shadow: 6px 6px 0px #000;">
-                <h1 style="font-size: 3.5rem; margin: 0;">🦍</h1>
-                <p style="font-weight: 900; margin: 5px 0 0 0; text-transform: uppercase;">
-                    Place figure_sketch2.PNG in your root project folder to render here
+            <div style="border: 4px solid #000; padding: 20px; background: #000; color: #FFE800; text-align: center; margin-bottom: 10px;">
+                <h1 style="font-size: 2.5rem; margin: 0;">🦍</h1>
+                <p style="font-weight: 900; margin: 5px 0 0 0; font-size: 0.75rem; text-transform: uppercase;">
+                    Place figure_sketch2.PNG in root folder
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
+
+    # Stacked Then vs. Now Guerrilla Girls Callout directly under the drawing
+    st.markdown(
+        f"""
+        <div class="then-now-stack">
+            <div class="then-now-block">
+                <div class="then-now-tag">THEN — 1989 GUERRILLA GIRLS POSTER</div>
+                <div>In their 1989 gallery count of The Met's Modern Art sections, fewer than <strong>5%</strong> of artists were women, while <strong>85%</strong> of the nudes were female.</div>
+            </div>
+            <div class="then-now-block now-block">
+                <div class="then-now-tag">NOW — <span>2026 OPEN ACCESS AUDIT</span></div>
+                <div>Auditing all <strong>{len(df_audit):,}</strong> on-view 20th/21st-century works via Python &amp; The Met API shows women represent <strong>{pct_fem_works:.1f}%</strong> of attributed works (<strong>{pct_fem_artists:.1f}%</strong> of creators), while <strong>{pct_fem_nudes:.1f}%</strong> of nudes remain female.</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # ==========================================
 # GALLERY SECTION (BELOW THE FOLD)
