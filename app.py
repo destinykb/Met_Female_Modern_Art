@@ -17,12 +17,12 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-        /* Compact Streamlit viewport padding so hero fits cleanly above the fold */
+        /* Compact Streamlit viewport padding so hero + Then/Now fit above the fold */
         .block-container {
-            padding-top: 1.35rem !important;
+            padding-top: 1.25rem !important;
             padding-bottom: 1.5rem !important;
-            padding-left: 2.4rem !important;
-            padding-right: 2.4rem !important;
+            padding-left: 2.3rem !important;
+            padding-right: 2.3rem !important;
             max-width: 100% !important;
         }
         header[data-testid="stHeader"] {
@@ -39,12 +39,12 @@ st.markdown(
 
         /* Poster Header typography */
         .poster-title {
-            font-size: 2.9rem !important;
+            font-size: 2.85rem !important;
             font-weight: 900 !important;
             line-height: 0.98 !important;
             letter-spacing: -1.4px;
             color: #000000;
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.25rem;
             text-transform: lowercase;
         }
         .poster-title span.italic-sub {
@@ -53,100 +53,103 @@ st.markdown(
             text-underline-offset: 5px;
         }
         .poster-subtitle {
-            font-size: 1.08rem !important;
+            font-size: 1.05rem !important;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.9px;
             color: #000000;
             border-bottom: 4px solid #000000;
             padding-bottom: 5px;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.75rem;
         }
 
         /* Red Callout Metrics matching original poster colorway */
         .stat-card {
             background-color: #FFE800;
             border: 2.5px solid #000000;
-            padding: 10px 12px;
+            padding: 9px 11px;
             box-shadow: 3px 3px 0px #000000;
             height: 100%;
         }
         .stat-number-red {
-            font-size: 2.75rem;
+            font-size: 2.65rem;
             font-weight: 900;
             line-height: 0.95;
             color: #E00000 !important;
             letter-spacing: -1px;
         }
         .stat-label {
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 900;
-            line-height: 1.18;
-            margin-top: 7px;
+            line-height: 1.16;
+            margin-top: 6px;
             color: #000000;
             text-transform: uppercase;
         }
         .stat-subtext {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
-            margin-top: 5px;
+            margin-top: 4px;
             color: #111111;
-            line-height: 1.22;
+            line-height: 1.2;
         }
 
         /* Sub-headers inside Hero */
         .mini-chart-header {
-            font-size: 1.05rem;
+            font-size: 1.0rem;
             font-weight: 900;
             text-transform: uppercase;
             border-bottom: 3.5px solid #000000;
             padding-bottom: 3px;
-            margin-top: 0.85rem;
-            margin-bottom: 0.45rem;
+            margin-top: 0.75rem;
+            margin-bottom: 0.4rem;
             color: #000000;
             letter-spacing: 0.3px;
         }
 
-        /* Right-column Figure Illustration + Stacked Then vs. Now Box */
+        /* Right-column Figure Illustration sized to align bottom with left charts */
         .hero-figure-wrap {
             display: flex;
             justify-content: center;
-            align-items: center;
-            margin-top: -4px;
-            margin-bottom: 0.55rem;
+            align-items: flex-end;
+            height: 100%;
+            padding-top: 4px;
         }
         .hero-figure-wrap img {
-            max-height: 415px;
+            max-height: 485px;
             width: auto;
             max-width: 100%;
             object-fit: contain;
             display: block;
         }
-        .then-now-stack {
+
+        /* Full-width Horizontal Then vs. Now Strip under both Graphs and Drawing */
+        .then-now-strip {
             background-color: #000000;
             color: #FFE800;
             border: 2.5px solid #000000;
-            padding: 11px 13px;
+            padding: 10px 16px;
+            margin-top: 0.55rem;
             box-shadow: 3.5px 3.5px 0px #000000;
-            font-size: 0.78rem;
-            line-height: 1.34;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            font-size: 0.8rem;
+            line-height: 1.35;
         }
-        .then-now-block {
+        .then-now-col {
             border-left: 3.5px solid #FFE800;
-            padding-left: 9px;
+            padding-left: 11px;
         }
-        .then-now-block.now-block {
+        .then-now-col.now-col {
             border-left: 3.5px solid #E00000;
-            margin-top: 9px;
-            padding-top: 7px;
-            border-top: 1px solid #333333;
         }
         .then-now-tag {
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             color: #FFFFFF;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             margin-bottom: 2px;
         }
         .then-now-tag span {
@@ -160,7 +163,7 @@ st.markdown(
             text-transform: uppercase;
             border-bottom: 4px solid #000000;
             padding-bottom: 4px;
-            margin-top: 1.6rem;
+            margin-top: 1.5rem;
             margin-bottom: 0.9rem;
             color: #000000;
         }
@@ -396,9 +399,9 @@ male_nudes = int(nudes_all["Is_Male_Nude"].sum())
 pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
 # ==========================================
-# HERO SECTION (ABOVE THE FOLD)
+# TOP TIER: TITLE + KPIs + CHARTS | DRAWING
 # ==========================================
-col_header_left, col_header_right = st.columns([2.35, 1.15])
+col_header_left, col_header_right = st.columns([2.4, 1.1])
 
 with col_header_left:
     st.markdown(
@@ -546,7 +549,7 @@ with col_header_left:
                     alt.Tooltip("Count_Detail:N", title="Sample Size (n)"),
                 ],
             )
-            .properties(height=275, background="#FFE800")
+            .properties(height=245, background="#FFE800")
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(dept_chart, use_container_width=True)
@@ -637,7 +640,7 @@ with col_header_left:
 
         decade_chart = (
             (decade_bars + decade_labels)
-            .properties(height=275, background="#FFE800")
+            .properties(height=245, background="#FFE800")
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(decade_chart, use_container_width=True)
@@ -653,17 +656,16 @@ with col_header_right:
 
     if found_img:
         img_b64 = base64.b64encode(found_img.read_bytes()).decode("utf-8")
-        mime = "image/png"
         st.markdown(
-            f'<div class="hero-figure-wrap"><img src="data:{mime};base64,{img_b64}" alt="Figure Study" /></div>',
+            f'<div class="hero-figure-wrap"><img src="data:image/png;base64,{img_b64}" alt="Figure Study" /></div>',
             unsafe_allow_html=True,
         )
     else:
         st.markdown(
             """
-            <div style="border: 4px solid #000; padding: 20px; background: #000; color: #FFE800; text-align: center; margin-bottom: 10px;">
-                <h1 style="font-size: 2.5rem; margin: 0;">🦍</h1>
-                <p style="font-weight: 900; margin: 5px 0 0 0; font-size: 0.75rem; text-transform: uppercase;">
+            <div style="border: 4px solid #000; padding: 30px; background: #000; color: #FFE800; text-align: center; margin-top: 10px;">
+                <h1 style="font-size: 3rem; margin: 0;">🦍</h1>
+                <p style="font-weight: 900; margin: 5px 0 0 0; font-size: 0.8rem; text-transform: uppercase;">
                     Place figure_sketch2.PNG in root folder
                 </p>
             </div>
@@ -671,22 +673,24 @@ with col_header_right:
             unsafe_allow_html=True,
         )
 
-    # Stacked Then vs. Now Guerrilla Girls Callout directly under the drawing
-    st.markdown(
-        f"""
-        <div class="then-now-stack">
-            <div class="then-now-block">
-                <div class="then-now-tag">THEN — 1989 GUERRILLA GIRLS POSTER</div>
-                <div>In their 1989 gallery count of The Met's Modern Art sections, fewer than <strong>5%</strong> of artists were women, while <strong>85%</strong> of the nudes were female.</div>
-            </div>
-            <div class="then-now-block now-block">
-                <div class="then-now-tag">NOW — <span>2026 OPEN ACCESS AUDIT</span></div>
-                <div>Auditing all <strong>{len(df_audit):,}</strong> on-view 20th/21st-century works via Python &amp; The Met API shows women represent <strong>{pct_fem_works:.1f}%</strong> of attributed works (<strong>{pct_fem_artists:.1f}%</strong> of creators), while <strong>{pct_fem_nudes:.1f}%</strong> of nudes remain female.</div>
-            </div>
+# ==========================================
+# SECOND TIER: FULL-WIDTH HORIZONTAL THEN VS. NOW
+# ==========================================
+st.markdown(
+    f"""
+    <div class="then-now-strip">
+        <div class="then-now-col">
+            <div class="then-now-tag">THEN — 1989 GUERRILLA GIRLS POSTER</div>
+            <div>In their landmark 1989 gallery count of The Met's Modern Art sections, fewer than <strong>5%</strong> of displayed artists were women, while <strong>85%</strong> of the nudes were female.</div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        <div class="then-now-col now-col">
+            <div class="then-now-tag">NOW — <span>2026 OPEN ACCESS AUDIT</span></div>
+            <div>Re-auditing all <strong>{len(df_audit):,}</strong> on-view 20th/21st-century works via Python &amp; The Met API shows women represent <strong>{pct_fem_works:.1f}%</strong> of attributed works (<strong>{pct_fem_artists:.1f}%</strong> of unique creators), while <strong>{pct_fem_nudes:.1f}%</strong> of nudes remain female.</div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ==========================================
 # GALLERY SECTION (BELOW THE FOLD)
