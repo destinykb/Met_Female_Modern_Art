@@ -77,6 +77,7 @@ st.markdown(
             line-height: 0.95;
             color: #E00000 !important;
             letter-spacing: -1px;
+            text-align: center;
         }
         .stat-label {
             font-size: 0.84rem;
@@ -107,7 +108,7 @@ st.markdown(
             letter-spacing: 0.3px;
         }
 
-        /* Right-column Figure Illustration sized taller & narrower to match chart baseline */
+        /* Right-column Figure Illustration sized full-height to match chart baseline */
         .hero-figure-wrap {
             display: flex;
             justify-content: center;
@@ -116,10 +117,9 @@ st.markdown(
             padding-top: 2px;
         }
         .hero-figure-wrap img {
-            height: 515px;
-            width: 100%;
-            object-fit: contain;
-            object-position: bottom center;
+            height: 555px;
+            width: 92%;
+            object-fit: fill;
             display: block;
         }
 
@@ -336,6 +336,13 @@ NUDES_CSV = (
 )
 
 
+def bold_pct(pct_val: float) -> str:
+    """Format percentage using Unicode mathematical sans-serif bold digits for Altair tooltips."""
+    raw = f"{pct_val:.1f}%"
+    bold_digits = str.maketrans("0123456789", "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗")
+    return raw.translate(bold_digits)
+
+
 def clean_pipe_text(val: str) -> str:
     if pd.isna(val) or str(val).strip() == "":
         return "Unknown"
@@ -399,7 +406,7 @@ male_nudes = int(nudes_all["Is_Male_Nude"].sum())
 pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
 # ==========================================
-# TOP TIER: TITLE + KPIs + CHARTS | NARROWER, TALLER DRAWING
+# TOP TIER: TITLE + KPIs + CHARTS | FULL-HEIGHT DRAWING
 # ==========================================
 col_header_left, col_header_right = st.columns([2.75, 0.85])
 
@@ -480,7 +487,7 @@ with col_header_left:
                 "Metric": "% Works by Women",
                 "Percentage": round(pct_f_artists, 1),
                 "Summary": (
-                    f"In {dept}, {pct_f_artists:.1f}% of attributed works on view "
+                    f"In {dept}, {bold_pct(pct_f_artists)} of attributed works on view "
                     f"({f_art_cnt} of {n_art_cnt}) are by women."
                 ),
             })
@@ -489,10 +496,10 @@ with col_header_left:
                 "Metric": "% Nudes Depicting Women",
                 "Percentage": round(pct_f_nudes, 1),
                 "Summary": (
-                    f"In {dept}, {pct_f_nudes:.1f}% of on-view nude artworks "
+                    f"In {dept}, {bold_pct(pct_f_nudes)} of on-view nude artworks "
                     f"({f_nude_cnt} of {n_nude_cnt}) depict female subjects."
                     if n_nude_cnt > 0
-                    else f"In {dept}, there are 0 nude artworks currently on view."
+                    else f"In {dept}, 𝟎.𝟎% of nude works are female (0 nude artworks on view)."
                 ),
             })
 
@@ -583,7 +590,7 @@ with col_header_left:
         decade_summary["Decade_Full"] = decade_summary["Decade"].astype(str) + "s"
         decade_summary["Summary"] = decade_summary.apply(
             lambda r: (
-                f"In the {r['Decade_Full']}, {r['Pct_Female']:.1f}% of attributed works on view "
+                f"In the {r['Decade_Full']}, {bold_pct(r['Pct_Female'])} of attributed works on view "
                 f"({int(r['Female_Works'])} of {int(r['Total_Attributed'])}) were created by women."
             ),
             axis=1,

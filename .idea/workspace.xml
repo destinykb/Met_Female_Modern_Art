@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="aa3797cb-ea87-4dee-a58a-342d35fa7e30" name="Changes" comment="Dash Updates">
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-    </list>
+    <list default="true" id="aa3797cb-ea87-4dee-a58a-342d35fa7e30" name="Changes" comment="Dash Updates" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -182,7 +180,39 @@
       <option name="project" value="LOCAL" />
       <updated>1796530859959</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1796531215352</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796531215352</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1796531355793</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796531355793</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1796531490662</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796531490662</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1796531677973</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1796531677973</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
