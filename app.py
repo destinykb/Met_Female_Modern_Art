@@ -21,8 +21,8 @@ st.markdown(
         .block-container {
             padding-top: 1.25rem !important;
             padding-bottom: 1.5rem !important;
-            padding-left: 2.2rem !important;
-            padding-right: 2.2rem !important;
+            padding-left: 2.3rem !important;
+            padding-right: 2.3rem !important;
             max-width: 100% !important;
         }
         header[data-testid="stHeader"] {
@@ -39,7 +39,7 @@ st.markdown(
 
         /* Poster Header typography */
         .poster-title {
-            font-size: 2.85rem !important;
+            font-size: 2.9rem !important;
             font-weight: 900 !important;
             line-height: 0.98 !important;
             letter-spacing: -1.4px;
@@ -53,14 +53,14 @@ st.markdown(
             text-underline-offset: 5px;
         }
         .poster-subtitle {
-            font-size: 1.05rem !important;
+            font-size: 1.08rem !important;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 0.9px;
             color: #000000;
             border-bottom: 4px solid #000000;
             padding-bottom: 5px;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.8rem;
         }
 
         /* Red Callout Metrics matching original poster colorway */
@@ -72,7 +72,7 @@ st.markdown(
             height: 100%;
         }
         .stat-number-red {
-            font-size: 2.65rem;
+            font-size: 2.75rem;
             font-weight: 900;
             line-height: 0.95;
             color: #E00000 !important;
@@ -80,7 +80,7 @@ st.markdown(
             text-align: center;
         }
         .stat-label {
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 900;
             line-height: 1.16;
             margin-top: 6px;
@@ -88,27 +88,27 @@ st.markdown(
             text-transform: uppercase;
         }
         .stat-subtext {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 700;
             margin-top: 4px;
             color: #111111;
             line-height: 1.2;
         }
 
-        /* Sub-headers inside Hero */
+        /* Sub-header inside Hero */
         .mini-chart-header {
-            font-size: 1.0rem;
+            font-size: 1.15rem;
             font-weight: 900;
             text-transform: uppercase;
             border-bottom: 3.5px solid #000000;
             padding-bottom: 3px;
-            margin-top: 0.75rem;
-            margin-bottom: 0.4rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.45rem;
             color: #000000;
             letter-spacing: 0.3px;
         }
 
-        /* Right-column Figure Illustration sized full-height to match chart baseline */
+        /* Right-column Figure Illustration with wider space & natural proportions */
         .hero-figure-wrap {
             display: flex;
             justify-content: center;
@@ -117,13 +117,14 @@ st.markdown(
             padding-top: 2px;
         }
         .hero-figure-wrap img {
-            height: 555px;
-            width: 92%;
-            object-fit: fill;
+            max-height: 550px;
+            width: 100%;
+            object-fit: contain;
+            object-position: bottom center;
             display: block;
         }
 
-        /* Full-width Horizontal Then vs. Now Strip under both Graphs and Drawing */
+        /* Full-width Horizontal Then vs. Now Strip under both Graph and Drawing */
         .then-now-strip {
             background-color: #000000;
             color: #FFE800;
@@ -364,12 +365,6 @@ def load_data():
         df_audit[col] = df_audit[col].fillna(False).astype(bool)
 
     df_audit["Artist_Clean"] = df_audit["Artist Display Name"].apply(clean_pipe_text)
-    df_audit["Begin_Num"] = pd.to_numeric(df_audit["Object Begin Date"], errors="coerce")
-    df_audit["End_Num"] = pd.to_numeric(df_audit["Object End Date"], errors="coerce")
-    df_audit["Ref_Year"] = df_audit["Begin_Num"].where(
-        df_audit["Begin_Num"] >= 1900, df_audit["End_Num"]
-    )
-    df_audit["Decade"] = (df_audit["Ref_Year"] // 10 * 10).astype("Int64")
 
     if NUDES_CSV.exists():
         df_nudes = pd.read_csv(NUDES_CSV, low_memory=False)
@@ -406,9 +401,9 @@ male_nudes = int(nudes_all["Is_Male_Nude"].sum())
 pct_fem_nudes = (fem_nudes / total_nudes) * 100 if total_nudes else 0.0
 
 # ==========================================
-# TOP TIER: TITLE + KPIs + CHARTS | FULL-HEIGHT DRAWING
+# TOP TIER: TITLE + KPIs + DEPT CHART | LARGE DRAWING
 # ==========================================
-col_header_left, col_header_right = st.columns([2.75, 0.85])
+col_header_left, col_header_right = st.columns([2.2, 1.25])
 
 with col_header_left:
     st.markdown(
@@ -457,183 +452,107 @@ with col_header_left:
             unsafe_allow_html=True,
         )
 
-    # Side-by-Side Analytical Charts
-    chart_col1, chart_col2 = st.columns([1.35, 1.0])
+    st.markdown(
+        '<div class="mini-chart-header">Female Artists vs. Female Nudes by Department</div>',
+        unsafe_allow_html=True,
+    )
 
-    with chart_col1:
-        st.markdown(
-            '<div class="mini-chart-header">Female Creators vs. Female Nudes by Dept.</div>',
-            unsafe_allow_html=True,
-        )
+    top_depts = df_audit["Department"].value_counts().head(8).index.tolist()
+    dept_rows = []
 
-        top_depts = df_audit["Department"].value_counts().head(7).index.tolist()
-        dept_rows = []
+    for dept in top_depts:
+        sub = df_audit[df_audit["Department"] == dept]
+        sub_named = sub[sub["Gender Category"].isin(["Female", "Male"])]
+        sub_nudes = sub[sub["Is_Nude"]]
 
-        for dept in top_depts:
-            sub = df_audit[df_audit["Department"] == dept]
-            sub_named = sub[sub["Gender Category"].isin(["Female", "Male"])]
-            sub_nudes = sub[sub["Is_Nude"]]
+        f_art_cnt = int((sub_named["Gender Category"] == "Female").sum())
+        n_art_cnt = len(sub_named)
+        pct_f_artists = (f_art_cnt / n_art_cnt) * 100 if n_art_cnt else 0.0
 
-            f_art_cnt = int((sub_named["Gender Category"] == "Female").sum())
-            n_art_cnt = len(sub_named)
-            pct_f_artists = (f_art_cnt / n_art_cnt) * 100 if n_art_cnt else 0.0
+        f_nude_cnt = int(sub_nudes["Is_Female_Nude"].sum())
+        n_nude_cnt = len(sub_nudes)
+        pct_f_nudes = (f_nude_cnt / n_nude_cnt) * 100 if n_nude_cnt else 0.0
 
-            f_nude_cnt = int(sub_nudes["Is_Female_Nude"].sum())
-            n_nude_cnt = len(sub_nudes)
-            pct_f_nudes = (f_nude_cnt / n_nude_cnt) * 100 if n_nude_cnt else 0.0
-
-            dept_rows.append({
-                "Department": dept,
-                "Metric": "% Works by Women",
-                "Percentage": round(pct_f_artists, 1),
-                "Summary": (
-                    f"In {dept}, {bold_pct(pct_f_artists)} of attributed works on view "
-                    f"({f_art_cnt} of {n_art_cnt}) are by women."
-                ),
-            })
-            dept_rows.append({
-                "Department": dept,
-                "Metric": "% Nudes Depicting Women",
-                "Percentage": round(pct_f_nudes, 1),
-                "Summary": (
-                    f"In {dept}, {bold_pct(pct_f_nudes)} of on-view nude artworks "
-                    f"({f_nude_cnt} of {n_nude_cnt}) depict female subjects."
-                    if n_nude_cnt > 0
-                    else f"In {dept}, 𝟎.𝟎% of nude works are female (0 nude artworks on view)."
-                ),
-            })
-
-        chart_df = pd.DataFrame(dept_rows)
-
-        dept_chart = (
-            alt.Chart(chart_df)
-            .mark_bar(stroke="#000000", strokeWidth=1.3)
-            .encode(
-                x=alt.X(
-                    "Percentage:Q",
-                    title="Percentage (%)",
-                    scale=alt.Scale(domain=[0, 100]),
-                    axis=alt.Axis(
-                        tickColor="#000",
-                        labelColor="#000",
-                        titleColor="#000",
-                        titleFontSize=11,
-                        titleFontWeight="bold",
-                        labelFontSize=10.5,
-                        grid=True,
-                        gridColor="#d4c000",
-                    ),
-                ),
-                y=alt.Y(
-                    "Department:N",
-                    title=None,
-                    sort="-x",
-                    axis=alt.Axis(
-                        labelColor="#000",
-                        labelFontSize=11,
-                        labelFontWeight="bold",
-                        labelLimit=240,
-                        tickColor="#000",
-                    ),
-                ),
-                yOffset="Metric:N",
-                color=alt.Color(
-                    "Metric:N",
-                    scale=alt.Scale(
-                        domain=["% Works by Women", "% Nudes Depicting Women"],
-                        range=["#000000", "#E00000"],
-                    ),
-                    legend=alt.Legend(
-                        title=None,
-                        orient="bottom",
-                        direction="horizontal",
-                        labelColor="#000000",
-                        labelFontSize=11,
-                        labelFontWeight="bold",
-                        offset=2,
-                    ),
-                ),
-                tooltip=[alt.Tooltip("Summary:N", title="Department Finding")],
-            )
-            .properties(height=250, background="#FFE800")
-            .configure_view(strokeOpacity=0)
-        )
-        st.altair_chart(dept_chart, use_container_width=True)
-
-    with chart_col2:
-        st.markdown(
-            '<div class="mini-chart-header">Works by Women Over Time (1900s–2020s)</div>',
-            unsafe_allow_html=True,
-        )
-
-        decade_named = df_audit[
-            (df_audit["Gender Category"].isin(["Female", "Male"]))
-            & (df_audit["Decade"].notna())
-            & (df_audit["Decade"] >= 1900)
-            & (df_audit["Decade"] <= 2020)
-        ].copy()
-
-        decade_summary = (
-            decade_named.groupby("Decade")
-            .agg(
-                Total_Attributed=("Object ID", "count"),
-                Female_Works=("Gender Category", lambda s: (s == "Female").sum()),
-            )
-            .reset_index()
-        )
-        decade_summary["Pct_Female"] = (
-            decade_summary["Female_Works"] / decade_summary["Total_Attributed"] * 100
-        ).round(1)
-        decade_summary["Decade_Short"] = "'" + (
-            decade_summary["Decade"] % 100
-        ).astype(str).str.zfill(2)
-        decade_summary["Decade_Full"] = decade_summary["Decade"].astype(str) + "s"
-        decade_summary["Summary"] = decade_summary.apply(
-            lambda r: (
-                f"In the {r['Decade_Full']}, {bold_pct(r['Pct_Female'])} of attributed works on view "
-                f"({int(r['Female_Works'])} of {int(r['Total_Attributed'])}) were created by women."
+        dept_rows.append({
+            "Department": dept,
+            "Metric": "% of Attributed Works by Women",
+            "Percentage": round(pct_f_artists, 1),
+            "Summary": (
+                f"In {dept}, {bold_pct(pct_f_artists)} of attributed works on view "
+                f"({f_art_cnt} of {n_art_cnt}) are by women."
             ),
-            axis=1,
-        )
+        })
+        dept_rows.append({
+            "Department": dept,
+            "Metric": "% of Nude Works Depicting Women",
+            "Percentage": round(pct_f_nudes, 1),
+            "Summary": (
+                f"In {dept}, {bold_pct(pct_f_nudes)} of on-view nude artworks "
+                f"({f_nude_cnt} of {n_nude_cnt}) depict female subjects."
+                if n_nude_cnt > 0
+                else f"In {dept}, 𝟎.𝟎% of nude works are female (0 nude artworks on view)."
+            ),
+        })
 
-        decade_chart = (
-            alt.Chart(decade_summary)
-            .mark_bar(color="#000000", stroke="#000000", strokeWidth=1.3)
-            .encode(
-                x=alt.X(
-                    "Decade_Short:N",
-                    title="Creation Decade",
-                    sort=list(decade_summary["Decade_Short"]),
-                    axis=alt.Axis(
-                        labelColor="#000",
-                        labelFontWeight="bold",
-                        labelFontSize=10,
-                        titleColor="#000",
-                        titleFontSize=11,
-                        titleFontWeight="bold",
-                        labelAngle=0,
-                    ),
+    chart_df = pd.DataFrame(dept_rows)
+
+    dept_chart = (
+        alt.Chart(chart_df)
+        .mark_bar(stroke="#000000", strokeWidth=1.4)
+        .encode(
+            x=alt.X(
+                "Percentage:Q",
+                title="Percentage (%)",
+                scale=alt.Scale(domain=[0, 100]),
+                axis=alt.Axis(
+                    tickColor="#000",
+                    labelColor="#000",
+                    titleColor="#000",
+                    titleFontSize=12,
+                    titleFontWeight="bold",
+                    labelFontSize=11,
+                    grid=True,
+                    gridColor="#d4c000",
                 ),
-                y=alt.Y(
-                    "Pct_Female:Q",
-                    title="% by Women",
-                    scale=alt.Scale(domain=[0, 50]),
-                    axis=alt.Axis(
-                        labelColor="#000",
-                        labelFontSize=10.5,
-                        titleColor="#000",
-                        titleFontSize=11,
-                        titleFontWeight="bold",
-                        grid=True,
-                        gridColor="#d4c000",
-                    ),
+            ),
+            y=alt.Y(
+                "Department:N",
+                title=None,
+                sort="-x",
+                axis=alt.Axis(
+                    labelColor="#000",
+                    labelFontSize=11.5,
+                    labelFontWeight="bold",
+                    labelLimit=320,
+                    tickColor="#000",
                 ),
-                tooltip=[alt.Tooltip("Summary:N", title="Decade Finding")],
-            )
-            .properties(height=250, background="#FFE800")
-            .configure_view(strokeOpacity=0)
+            ),
+            yOffset="Metric:N",
+            color=alt.Color(
+                "Metric:N",
+                scale=alt.Scale(
+                    domain=[
+                        "% of Attributed Works by Women",
+                        "% of Nude Works Depicting Women",
+                    ],
+                    range=["#000000", "#E00000"],
+                ),
+                legend=alt.Legend(
+                    title=None,
+                    orient="bottom",
+                    direction="horizontal",
+                    labelColor="#000000",
+                    labelFontSize=11.5,
+                    labelFontWeight="bold",
+                    offset=2,
+                ),
+            ),
+            tooltip=[alt.Tooltip("Summary:N", title="Department Finding")],
         )
-        st.altair_chart(decade_chart, use_container_width=True)
+        .properties(height=275, background="#FFE800")
+        .configure_view(strokeOpacity=0)
+    )
+    st.altair_chart(dept_chart, use_container_width=True)
 
 with col_header_right:
     local_img_candidates = [
