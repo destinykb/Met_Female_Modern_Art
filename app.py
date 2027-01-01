@@ -289,7 +289,7 @@ with st.expander("Methodology, Data Pipeline & Analytical Limitations"):
 st.markdown(
     '<div class="poster-footer">Data: <a href="https://github.com/metmuseum/openaccess" target="_blank">The Met Open Access CSV</a> '
     'and <a href="https://metmuseum.github.io/" target="_blank">Collection API</a>. '
-    'Illustration and code: Destiny Brewington (<a href="https://github.com/destinykb" target="_blank">GitHub</a>), 2026. '
+    'Illustration: Destiny Brewington (<a href="https://github.com/destinykb" target="_blank">GitHub</a>), 2026. '
     'Inspired by the Guerrilla Girls, <em>Do women have to be naked to get into the Met. Museum?</em> (1989).</div>',
     unsafe_allow_html=True,
 )
