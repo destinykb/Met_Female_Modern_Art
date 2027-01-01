@@ -1,8 +1,7 @@
 # Do Women Still Have to Be Naked to Get Into the Met. Museum? 
 Destiny Brewington
 
-<img width="2626" height="1397" alt="image" src="https://github.com/user-attachments/assets/65a94d29-129b-442f-831b-a5b69ab9778d" />
-
+<img width="2874" height="1448" alt="8CDFF1FF-FA2E-4DE6-A853-63AF801B35E6_1_201_a" src="https://github.com/user-attachments/assets/02f87484-1328-4894-8527-a5a2d749ebe4" />
 
 An interactive Streamlit data audit examining gender representation and nude subject depiction across 20th and 21st-century modern artworks currently on view at The Metropolitan Museum of Art. 
 
