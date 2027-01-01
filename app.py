@@ -116,7 +116,14 @@ candidates = [
 found = next((p for p in candidates if p.exists()), None)
 figure = ""
 if found:
-    data = base64.b64encode(found.read_bytes()).decode()
+    from io import BytesIO
+    from PIL import Image
+
+    img = Image.open(found).convert("RGBA")
+    box = img.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
+    buf = BytesIO()
+    img.crop(box).save(buf, format="PNG")
+    data = base64.b64encode(buf.getvalue()).decode()
     figure = f'<img src="data:image/png;base64,{data}" alt="Sketch of a nude woman, her face covered by a black circle">'
 
 st.html(f"""
@@ -128,7 +135,7 @@ st.html(f"""
 .poster .claim {{ font-weight: 900; font-size: clamp(1.5rem, 2.8vw, 2.8rem); line-height: 1.15; margin: 48px 0; }}
 .poster .claim b {{ background: {PINK}; padding: 0 .12em; }}
 .poster .context {{ font-weight: 500; line-height: 1.5; max-width: 60ch; }}
-.poster-figure {{ flex: 0 0 38%; position: relative; }}
+.poster-figure {{ flex: 0 0 45%; position: relative; }}
 .poster-figure img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }}
 .poster .context {{ margin-bottom: 0; }}
 .poster-words {{ padding-bottom: 0 !important; }}
