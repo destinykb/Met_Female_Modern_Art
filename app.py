@@ -133,7 +133,7 @@ st.html(f"""
 .poster .context {{ margin-bottom: 0; }}
 .poster-words {{ padding-bottom: 0 !important; }}
 @media (max-width: 800px) {{
-  .poster-figure {{ flex-basis: 100%; height: 70vh; }}
+  .poster-figure {{ flex-basis: 100%; height: 90vh; }}
 }}
 </style>
 <div class="poster">
