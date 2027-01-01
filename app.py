@@ -139,7 +139,7 @@ st.html(f"""
       <div class="claim">In Modern and Contemporary Art, <b>{mod_artists:.0f}%</b> of artists on view are women, but <b>{mod_nudes:.0f}%</b> of nudes are female.</div>
       <p class="context">In 1989, the Guerrilla Girls reported that fewer than 5% of artists in the Met’s Modern Art sections were women, but 85% of the nudes were female. Across all departments today, women made {pct_fem_works:.0f}% of attributed 20th and 21st century works on view.</p>
     </div>
-    <div class="poster-figure">{figure}<p>>
+    <div class="poster-figure">{figure}>
   </div>
 </div>
 """)
