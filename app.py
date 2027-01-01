@@ -139,7 +139,7 @@ st.html(f"""
 .poster-figure img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }}
 .poster .context {{ margin-bottom: 0; }}
 .poster-words {{ padding-bottom: 0 !important; }}
-@media (max-width: 700px) {{
+@media (max-width: 600px) {{
   .poster-figure {{ flex-basis: 100%; height: 90vh; }}
 }}
 </style>
