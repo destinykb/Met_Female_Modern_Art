@@ -135,7 +135,7 @@ st.html(f"""
 .poster .claim {{ font-weight: 900; font-size: clamp(1.5rem, 2.8vw, 2.8rem); line-height: 1.15; margin: 48px 0; }}
 .poster .claim b {{ background: {PINK}; padding: 0 .12em; }}
 .poster .context {{ font-weight: 500; line-height: 1.5; max-width: 60ch; }}
-.poster-figure {{ flex: 0 0 42%; position: relative; }}
+.poster-figure {{ flex: 0 0 45%; position: relative; }}
 .poster-figure img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }}
 .poster .context {{ margin-bottom: 0; }}
 .poster-words {{ padding-bottom: 0 !important; }}
