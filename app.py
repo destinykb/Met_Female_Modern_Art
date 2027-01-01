@@ -155,7 +155,7 @@ st.html(f"""
 """)
 
 # ---------- Chart ----------
-st.markdown('<div class="section-header">Women as artists and as nudes, by department</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-header">Women as artists and as nude subjects, by department</div>', unsafe_allow_html=True)
 
 rows = []
 for dept, sub in df_audit.groupby("Department"):
