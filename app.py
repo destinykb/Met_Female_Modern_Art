@@ -128,9 +128,13 @@ st.html(f"""
 .poster .claim {{ font-weight: 900; font-size: clamp(1.5rem, 2.8vw, 2.8rem); line-height: 1.15; margin: 48px 0; }}
 .poster .claim b {{ background: {PINK}; padding: 0 .12em; }}
 .poster .context {{ font-weight: 500; line-height: 1.5; max-width: 60ch; }}
-.poster-figure {{ display: flex; align-items: flex-start; margin: 0 auto; }}
-.poster-figure img {{ height: min(82vh, 820px); max-width: 70vw; object-fit: contain; }}
-.poster-figure p {{ width: 120px; margin: 22% 0 0; padding-top: 8px; border-top: 3px solid #000; font-weight: 900; line-height: 1.2; }}
+.poster-figure {{ flex: 0 0 38%; position: relative; }}
+.poster-figure img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }}
+.poster .context {{ margin-bottom: 0; }}
+.poster-words {{ padding-bottom: 0 !important; }}
+@media (max-width: 800px) {{
+  .poster-figure {{ flex-basis: 100%; height: 70vh; }}
+}}
 </style>
 <div class="poster">
   <div class="poster-main">
@@ -139,8 +143,7 @@ st.html(f"""
       <div class="claim">In Modern and Contemporary Art, <b>{mod_artists:.0f}%</b> of artists on view are women, but <b>{mod_nudes:.0f}%</b> of nudes are female.</div>
       <p class="context">In 1989, the Guerrilla Girls reported that fewer than 5% of artists in the Met’s Modern Art sections were women, but 85% of the nudes were female. Across all departments today, women made {pct_fem_works:.0f}% of attributed 20th and 21st century works on view.</p>
     </div>
-    <div class="poster-figure">{figure}
-  </div>
+    <div class="poster-figure">{figure}</div>
 </div>
 """)
 
