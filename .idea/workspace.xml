@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="aa3797cb-ea87-4dee-a58a-342d35fa7e30" name="Changes" comment="Dash Updates">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -254,7 +254,95 @@
       <option name="project" value="LOCAL" />
       <updated>1796532346795</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798780879762</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1798780879762</updated>
+    </task>
+    <task id="LOCAL-00025" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798780922226</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1798780922226</updated>
+    </task>
+    <task id="LOCAL-00026" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798780964692</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1798780964692</updated>
+    </task>
+    <task id="LOCAL-00027" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781002640</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781002640</updated>
+    </task>
+    <task id="LOCAL-00028" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781017859</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781017859</updated>
+    </task>
+    <task id="LOCAL-00029" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781035965</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781035965</updated>
+    </task>
+    <task id="LOCAL-00030" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781240699</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781240699</updated>
+    </task>
+    <task id="LOCAL-00031" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781292659</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781292659</updated>
+    </task>
+    <task id="LOCAL-00032" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781421179</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781421179</updated>
+    </task>
+    <task id="LOCAL-00033" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781484660</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781484660</updated>
+    </task>
+    <task id="LOCAL-00034" summary="Dash Updates">
+      <option name="closed" value="true" />
+      <created>1798781614866</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1798781614866</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
